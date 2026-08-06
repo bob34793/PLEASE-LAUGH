@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Please Laugh</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik+Spray+Paint&display=swap" rel="stylesheet">
+    <style>
+        .rubik-spray-paint-regular {
+            font-family: "Rubik Spray Paint", system-ui;
+            font-weight: 400;
+            font-style: normal;
+        }
+        body {
+            background-color: #ffffff; 
+            margin: 0;
+            cursor: pointer; /* Visual cue showing the user they can click */
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="laughSound">
+        <source src="synthesize.mp3" type="audio/mpeg">
+    </audio>
+
+    <div style="display: flex; justify-content: center; align-items: center; height: 100vh; font-size: 100px;">
+        <p class="rubik-spray-paint-regular">
+            HAHAHAHAHAHHAHA
+        </p>
+    </div>
+
+    <script>
+    function playAudioOnFirstGesture() {
+        const audio = document.getElementById('laughSound');
+        
+        audio.play().catch(function(error) {
+            console.log("Audio playback failed:", error);
+        });
+        
+        // Remove listeners immediately so it only laughs once
+        document.removeEventListener('click', playAudioOnFirstGesture);
+        document.removeEventListener('keydown', playAudioOnFirstGesture);
+    }
+
+    // Listens for a click or any keypress anywhere on the page
+    document.addEventListener('click', playAudioOnFirstGesture);
+    document.addEventListener('keydown', playAudioOnFirstGesture);
+    </script>
+
+</body>
+</html>
